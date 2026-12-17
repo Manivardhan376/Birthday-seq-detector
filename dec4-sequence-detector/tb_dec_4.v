@@ -17,12 +17,12 @@ module tb_dec_4;
         $dumpfile("wave.vcd");
         $dumpvars(0, tb_dec_4);
 
-        lfsr = 8'h25;              // seed
-        dob  = 9'b1100_00100;      // Dec 4
+        lfsr = 8'h25;              
+        dob  = 9'b1100_00100;      
         rst = 1; d_in = 0;
         #100 rst = 0;
 
-        // 20 pseudo-random bits from an LFSR
+        // pseudo-random bits
         for (i = 0; i < 20; i = i + 1) begin
             d_in = lfsr[7];
             #10 $display("random : d_in=%b d_out=%b", d_in, d_out);
@@ -30,7 +30,6 @@ module tb_dec_4;
             #90;
         end
 
-        // Birthdate bits, MSB first
         for (i = 8; i >= 0; i = i - 1) begin
             d_in = dob[i];
             #10 $display("DOB    : d_in=%b d_out=%b", d_in, d_out);

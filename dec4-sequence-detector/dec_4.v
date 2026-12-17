@@ -1,5 +1,3 @@
-`timescale 1ns/1ps
-
 module dec_4 (
     input  wire clk,
     input  wire rst,
@@ -20,7 +18,7 @@ module dec_4 (
 
     reg [3:0] p_s, n_s;
 
-    // State register
+    // resetting states
     always @(posedge clk or posedge rst) begin
         if (rst)
             p_s <= S0;
